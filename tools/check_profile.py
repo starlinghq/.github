@@ -41,6 +41,7 @@ class Inventory(HTMLParser):
 
 
 def inventory(root):
+    root = root.resolve()
     errors, urls = [], set()
     for name in ['README.md', 'profile/README.md', 'CODE_OF_CONDUCT.md']:
         path = root / name
@@ -165,18 +166,35 @@ def live(links, lock):
                 errors.append(result)
             else:
                 print(result)
-        markup = fetch(ORG.rstrip('/'))[1].decode()
+
+    def supplemental(url):
+        try:
+            return fetch(url)[1].decode()
+        except Exception as exc:
+            errors.append(f'FAIL {url} {exc}')
+            return None
+
+    markup = supplemental(ORG.rstrip('/'))
+    if markup is not None:
         images = re.findall(r'<img [^>]*src="(https://camo.githubusercontent\.com/[^"]+)"[^>]*data-canonical-src="([^"]+)"', markup)
         proxy = {unescape(url): src for src, url in images}
         for url, title in lock['badges'].items():
-            if url not in proxy or f'<title>{title}</title>'.encode() not in fetch(proxy[url])[1]:
+            if url not in proxy:
+                errors.append('missing rendered badge ' + url)
+                continue
+            badge = supplemental(proxy[url])
+            if badge is None:
+                continue
+            if f'<title>{title}</title>' not in badge:
                 errors.append('rendered badge mismatch ' + url)
             else:
                 print('OK rendered badge', title)
-        base = RAW + 'starling/' + lock['tag'] + '/'
-        catalog = fetch(base + 'docs/catalog/README.md')[1].decode()
-        records = {pkg: fetch(base + 'ai-dotnet/src/' + pkg + '/ProfileCapabilities.g.cs')[1].decode()
-                   for pkg in lock['capabilities']}
+
+    base = RAW + 'starling/' + lock['tag'] + '/'
+    catalog = supplemental(base + 'docs/catalog/README.md')
+    records = {pkg: supplemental(base + 'ai-dotnet/src/' + pkg + '/ProfileCapabilities.g.cs')
+               for pkg in lock['capabilities']}
+    if catalog is not None and None not in records.values():
         errors.extend(verify_scope(lock, catalog, records))
     return errors
 

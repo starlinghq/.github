@@ -31,6 +31,37 @@ class Checks(unittest.TestCase):
         self.assertIn('profile/gone.md', self.errors())
         self.assertNotIn('profile/README.md', self.errors())
 
+    def test_symlinked_root_preserves_containment(self):
+        alias = self.root / 'alias'
+        try:
+            alias.symlink_to(self.root.resolve(), target_is_directory=True)
+        except OSError as exc:
+            self.skipTest(f'directory symlink unavailable: {exc}')
+        with (self.root / 'README.md').open('a') as f:
+            f.write('\n[inside](profile/README.md) [outside](../)\n')
+        _, errors = check.inventory(alias)
+        self.assertEqual(errors, ['README.md: missing or outside repository ../'])
+
+    @patch.object(check, 'fetch')
+    def test_supplemental_timeout_keeps_probe_failure(self, fetch):
+        missing = check.ORG + 'missing'
+        org = check.ORG.rstrip('/')
+        catalog = check.RAW + 'starling/tag/docs/catalog/README.md'
+
+        def respond(url):
+            if url == missing:
+                raise HTTPError(url, 404, 'Not Found', {}, None)
+            if url == org:
+                raise TimeoutError('timed out')
+            return url, b''
+
+        fetch.side_effect = respond
+        lock = dict(sources={}, packages={}, badges={}, tag='tag', profiles={}, capabilities={})
+        errors = check.live({missing}, lock)
+        self.assertTrue(any(missing in e and '404' in e for e in errors), errors)
+        self.assertTrue(any(org in e and 'timed out' in e for e in errors), errors)
+        fetch.assert_any_call(catalog)
+
     def test_missing_banner(self):
         (self.root / 'profile/banner-dark.svg').unlink()
         self.assertIn('dark banner', self.errors())
