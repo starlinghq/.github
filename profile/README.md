@@ -30,6 +30,8 @@
 
 [Quickstart](https://github.com/starlinghq/starling#quickstart) · [Try semantic search in your browser](https://starling.rocks/demo/) · [Starling releases](https://github.com/starlinghq/starling/releases) · [Tokenizers releases](https://github.com/starlinghq/tokenizers/releases)
 
+**.NET examples** · [SiteReader](https://github.com/starlinghq/StarlingExamples/tree/main/SiteReader) answers questions about a website and cites the pages it used. [FeedbackRadar](https://github.com/starlinghq/StarlingExamples/tree/main/FeedbackRadar) uses ML.NET to route fictional support tickets.
+
 ```csharp
 using var embedder = E5EmbeddingGenerator.Create(await E5ModelAssets.DownloadAsync());
 var vector = await embedder.GenerateVectorAsync("query: Which river runs through Cologne?");
