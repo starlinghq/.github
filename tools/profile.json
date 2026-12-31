@@ -1,9 +1,11 @@
 {
   "tag": "ai-v0.5.0",
-  "review_sha256": "c333798c4c5ce85b1d14553e38169f41ec16ff541d5134f3d0ba7e5eba8c2a69",
+  "review_sha256": "8e3ab12a15a97981fce79976c7a3b4f8f4f2206cf89928e6201f6dc0564fe7a9",
   "links": [
     "https://github.com/mozilla/diversity",
     "https://github.com/starlinghq",
+    "https://github.com/starlinghq/StarlingExamples/tree/main/FeedbackRadar",
+    "https://github.com/starlinghq/StarlingExamples/tree/main/SiteReader",
     "https://github.com/starlinghq/starling",
     "https://github.com/starlinghq/starling#quickstart",
     "https://github.com/starlinghq/starling/blob/ai-v0.5.0/docs/support-policy.md",
