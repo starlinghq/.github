@@ -26,7 +26,9 @@
 
 ⭐ If this is useful, [star Starling](https://github.com/starlinghq/starling) so other .NET developers can find it.
 
-**Starling** runs real AI models inside your .NET app: embeddings, entity extraction, image and video search, and chat. It plugs into `Microsoft.Extensions.AI`, so moving code off a hosted provider starts with one line at the call site. Each model is pinned to an exact upstream commit, verified by SHA-256, and checked against the original PyTorch/Python implementation before release. The evidence is published next to the code.
+**Starling** runs AI models inside your .NET app for embeddings, entity extraction, image and video search, and chat. The `Microsoft.Extensions.AI` adapters let you use local models through familiar interfaces. Check the model profile for supported hardware, test results and maturity.
+
+[Quickstart](https://github.com/starlinghq/starling#quickstart) · [Try semantic search in your browser](https://starling.rocks/demo/) · [Starling releases](https://github.com/starlinghq/starling/releases) · [Tokenizers releases](https://github.com/starlinghq/tokenizers/releases)
 
 ```csharp
 using var embedder = E5EmbeddingGenerator.Create(await E5ModelAssets.DownloadAsync());
@@ -38,13 +40,13 @@ var vector = await embedder.GenerateVectorAsync("query: Which river runs through
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/starlinghq/starling">starling</a></h3>
-      <p>Local AI models for .NET on ONNX Runtime (CPU/CUDA), exposed through <code>Microsoft.Extensions.AI</code>: <code>IEmbeddingGenerator</code> and <code>IChatClient</code>. If your code already talks to a hosted provider, switching to a local model is a one-line change.</p>
+      <p>Local AI models for .NET on ONNX Runtime (CPU/CUDA), exposed through <code>Microsoft.Extensions.AI</code>: <code>IEmbeddingGenerator</code> and <code>IChatClient</code>.</p>
       <pre lang="sh">dotnet add package Starlings.Models.E5.Extensions.AI</pre>
       <p><a href="https://github.com/starlinghq/starling#quickstart">Quickstart →</a></p>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/starlinghq/tokenizers">tokenizers</a></h3>
-      <p>Hugging Face <code>tokenizer.json</code> in pure .NET. Token ids, offsets and decoded text match <code>huggingface/tokenizers</code> case by case. No native code, no dependencies, and it fails loudly on anything it doesn't implement. It runs under Native AOT, where every pinned tokenizer loads faster than in Python's <code>tokenizers</code>: the 17 MB e5 file in 87 ms against 325 ms.</p>
+      <p>Hugging Face <code>tokenizer.json</code> in pure .NET. Conformance tests compare token IDs, offsets and decoded text with <code>huggingface/tokenizers</code>. In the <a href="https://github.com/starlinghq/tokenizers/blob/v0.3.6/docs/benchmarks/tokenizer-aot-2026-11-14.md">Native AOT benchmark</a>, the 17 MB e5 file took a median 87 ms to load, compared with 325 ms for Python <code>tokenizers</code> 0.23.3.</p>
       <pre lang="sh">dotnet add package Starlings.Tokenizers</pre>
       <p><a href="https://github.com/starlinghq/tokenizers#supported-tokenizers">Supported tokenizers →</a> · <a href="https://github.com/starlinghq/tokenizers#performance">Performance →</a></p>
     </td>
@@ -57,12 +59,12 @@ var vector = await embedder.GenerateVectorAsync("query: Which river runs through
 | :-: | --- | --- | --- |
 | 🔎 | [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) | Text embeddings in 100 languages | `Starlings.Models.E5` |
 | 🖼️ | [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) | Text, image and video embeddings in one space | `Starlings.Models.EmbeddingGemma2` |
-| 🏷️ | [GLiNER2](https://huggingface.co/fastino/gliner2-base-v1) | Zero-shot entity extraction with any labels | `Starlings.Models.Gliner2` |
-| 💬 | [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Chat and text generation via `IChatClient` | `Starlings.Models.Qwen35` |
+| 🏷️ | [GLiNER2](https://huggingface.co/fastino/gliner2-base-v1) | Zero-shot entity extraction with user-defined labels | `Starlings.Models.Gliner2` |
+| 💬 | [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Chat and text generation via `IChatClient` | `Starlings.Models.Qwen35.Extensions.AI` |
 
 Experimental on NuGet: [Kev](https://huggingface.co/jaredpalmer/kev-0.8b) decision models, BERT-family embedders and rerankers, Qwen chat models, LFM3 and e5 in the browser. Experimental in the repository: Whisper speech-to-text.
 
-The [model catalog](https://github.com/starlinghq/starling/blob/main/docs/catalog/README.md) links every release gate to its evidence: provenance, numerical parity, task quality, leak soak, benchmarks and clean install.
+The [model catalog](https://github.com/starlinghq/starling/blob/main/docs/catalog/README.md) lists maturity and gate results by profile. Check the [release notes](https://github.com/starlinghq/starling/releases/tag/ai-v0.5.0) for the published package set and feature limits.
 
 ### What we care about
 
@@ -71,13 +73,13 @@ The [model catalog](https://github.com/starlinghq/starling/blob/main/docs/catalo
     <td width="25%" valign="top"><b>🎯 Faithful</b><br>The Python reference is what we test <i>against</i>. Parity is measured and published, not assumed.</td>
     <td width="25%" valign="top"><b>🏠 Local</b><br>Inference runs in-process. Your data stays on your machine, and the model can't change underneath you.</td>
     <td width="25%" valign="top"><b>🔓 No lock-in</b><br>Built only on vendor-neutral <code>Microsoft.Extensions.AI.Abstractions</code>. CI rejects Azure and OpenAI SDK dependencies.</td>
-    <td width="25%" valign="top"><b>🧾 Explicit</b><br>Unsupported is an error, not an approximation. Each release gate links to its evidence.</td>
+    <td width="25%" valign="top"><b>🧾 Explicit</b><br>Unsupported is an error, not an approximation. The catalog records gate results by profile.</td>
   </tr>
 </table>
 
 ### Built for coding agents too
 
-Every repo ships an [`llms.txt`](https://github.com/starlinghq/starling/blob/main/llms.txt). Starling also includes an [Agent Skill](https://github.com/starlinghq/starling/blob/main/skills/starling-dotnet/SKILL.md) that teaches Claude Code, Copilot, Cursor or Codex to use the packages correctly. To try it, paste this into your agent:
+Read the `llms.txt` guides for [Starling](https://github.com/starlinghq/starling/blob/main/llms.txt) and [Tokenizers](https://github.com/starlinghq/tokenizers/blob/main/llms.txt). Starling also includes an [Agent Skill](https://github.com/starlinghq/starling/blob/main/skills/starling-dotnet/SKILL.md) that teaches Claude Code, Copilot, Cursor or Codex to use the packages correctly. To try it, paste this into your agent:
 
 ```text
 Read https://raw.githubusercontent.com/starlinghq/starling/main/llms.txt and
@@ -87,9 +89,10 @@ then use the Starlings.* NuGet packages to <what you want to build>.
 
 ### Get involved
 
+- Read the contribution guides for [Starling](https://github.com/starlinghq/starling/blob/main/.github/CONTRIBUTING.md) and [Tokenizers](https://github.com/starlinghq/tokenizers/blob/main/CONTRIBUTING.md)
 - ⭐ Star [starling](https://github.com/starlinghq/starling) and [tokenizers](https://github.com/starlinghq/tokenizers) to follow along
 - 🐣 Pick up a [good first issue](https://github.com/starlinghq/starling/labels/good%20first%20issue)
 - 🧪 [Request a model](https://github.com/starlinghq/starling/issues/new/choose) or [a tokenizer](https://github.com/starlinghq/tokenizers/issues/new?template=tokenizer-request.yml)
 - 🤖 Add a model with your agent using the [starling-add-model skill](https://github.com/starlinghq/starling/blob/main/skills/starling-add-model/SKILL.md)
 
-<sub>Packages are on nuget.org at 0.x. A public API member gets one minor version of <code>[Obsolete]</code> notice before it changes or goes, and each package README lists the maturity of its models. Code is dual-licensed MIT OR Apache-2.0. Model weights keep their own terms.</sub>
+<sub>For Starling 0.x, the <a href="https://github.com/starlinghq/starling/blob/ai-v0.5.0/docs/support-policy.md">public C# API policy</a> provides one minor version of <code>[Obsolete]</code> notice, with exceptions for security and correctness fixes. Code is dual-licensed MIT OR Apache-2.0. Model weights keep their own terms.</sub>
