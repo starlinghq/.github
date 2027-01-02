@@ -14,7 +14,6 @@
 </p>
 
 <p align="center">
-  <a href="https://www.nuget.org/packages?q=Starlings.Models"><img alt="Starlings.Models on NuGet" src="https://img.shields.io/nuget/v/Starlings.Models.E5.Extensions.AI?label=Starlings.Models&color=22a884"></a>
   <a href="https://www.nuget.org/packages/Starlings.Tokenizers"><img alt="Starlings.Tokenizers on NuGet" src="https://img.shields.io/nuget/v/Starlings.Tokenizers?label=Starlings.Tokenizers&color=22a884"></a>
   <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4">
   <img alt="License: MIT OR Apache-2.0" src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue">
@@ -26,25 +25,35 @@
 
 ⭐ If this is useful, [star Starling](https://github.com/starlinghq/starling) so other .NET developers can find it.
 
-**Starling** runs AI models inside your .NET app for embeddings, entity extraction, image and video search, and chat. The `Microsoft.Extensions.AI` adapters let you use local models through familiar interfaces. Check the model profile for supported hardware, test results and maturity.
+[**Starling 0.6.0**](https://github.com/starlinghq/starling/releases/tag/ai-v0.6.0) includes eight .NET 10 packages for **Linux x64 CPU**. Use the CPU native libraries from `Microsoft.ML.OnnxRuntime` 1.30.0 and download model assets explicitly.
 
-[Quickstart](https://github.com/starlinghq/starling#quickstart) · [Try semantic search in your browser](https://starling.rocks/demo/) · [Starling releases](https://github.com/starlinghq/starling/releases) · [Tokenizers releases](https://github.com/starlinghq/tokenizers/releases)
+- **Stable** · [multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) for text embeddings and [GLiNER2](https://huggingface.co/fastino/gliner2-base-v1) for entity extraction, both on the FP32 CPU profiles.
+- **Experimental** · [PaddleOCR](https://www.nuget.org/packages/Starlings.Models.PaddleOcr/0.6.0) for PP-OCRv5 mobile text recognition.
+- **Acquisition only** · [QwenChat](https://www.nuget.org/packages/Starlings.Models.QwenChat/0.6.0) provides pinned Qwen4 download definitions. The package includes neither weights nor a decoder.
 
-**.NET examples** · [SiteReader](https://github.com/starlinghq/StarlingExamples/tree/main/SiteReader) answers questions about a website and cites the pages it used. [FeedbackRadar](https://github.com/starlinghq/StarlingExamples/tree/main/FeedbackRadar) uses ML.NET to route fictional support tickets.
+[Start with E5](https://www.nuget.org/packages/Starlings.Models.E5/0.6.0) · [GLiNER2 on NuGet](https://www.nuget.org/packages/Starlings.Models.Gliner2/0.6.0) · [Tokenizers releases](https://github.com/starlinghq/tokenizers/releases)
+
+### Using Starling 0.5.0
+
+The [release record](https://github.com/starlinghq/starling/blob/ai-v0.6.0/docs/releases/ai-0.6.0.md) lists 20 deferred packages. Keep existing 0.5.0 applications on matching dependencies and use a separate project for 0.6.0.
+
+[E5 adapter quickstart](https://github.com/starlinghq/starling/tree/ai-v0.5.0#quickstart) · [Try the 0.5.0 browser demo](https://starling.rocks/demo/) · [0.5.0 release notes](https://github.com/starlinghq/starling/releases/tag/ai-v0.5.0)
+
+**0.5.0 examples** · [SiteReader](https://github.com/starlinghq/StarlingExamples/tree/main/SiteReader) answers questions about a website and cites the pages it used. [FeedbackRadar](https://github.com/starlinghq/StarlingExamples/tree/main/FeedbackRadar) uses ML.NET to route fictional support tickets.
 
 ```csharp
 using var embedder = E5EmbeddingGenerator.Create(await E5ModelAssets.DownloadAsync());
 var vector = await embedder.GenerateVectorAsync("query: Which river runs through Cologne?");
-// In-process on ONNX Runtime, CPU or CUDA. After the one-time download, no network.
+// This example uses the 0.5.0 E5 adapter.
 ```
 
 <table>
   <tr>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/starlinghq/starling">starling</a></h3>
-      <p>Local AI models for .NET on ONNX Runtime (CPU/CUDA), exposed through <code>Microsoft.Extensions.AI</code>: <code>IEmbeddingGenerator</code> and <code>IChatClient</code>.</p>
-      <pre lang="sh">dotnet add package Starlings.Models.E5.Extensions.AI</pre>
-      <p><a href="https://github.com/starlinghq/starling#quickstart">Quickstart →</a></p>
+      <p>Starling 0.5.0 adapters expose local models through <code>Microsoft.Extensions.AI</code>: <code>IEmbeddingGenerator</code> and <code>IChatClient</code>.</p>
+      <pre lang="sh">dotnet add package Starlings.Models.E5.Extensions.AI --version 0.5.0</pre>
+      <p><a href="https://github.com/starlinghq/starling/tree/ai-v0.5.0#quickstart">Quickstart →</a></p>
     </td>
     <td width="50%" valign="top">
       <h3><a href="https://github.com/starlinghq/tokenizers">tokenizers</a></h3>
@@ -55,7 +64,7 @@ var vector = await embedder.GenerateVectorAsync("query: Which river runs through
   </tr>
 </table>
 
-### Models
+### Models in Starling 0.5.0
 
 | | Model | What it does | Package |
 | :-: | --- | --- | --- |
@@ -64,9 +73,9 @@ var vector = await embedder.GenerateVectorAsync("query: Which river runs through
 | 🏷️ | [GLiNER2](https://huggingface.co/fastino/gliner2-base-v1) | Zero-shot entity extraction with user-defined labels | `Starlings.Models.Gliner2` |
 | 💬 | [Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | Chat and text generation via `IChatClient` | `Starlings.Models.Qwen35.Extensions.AI` |
 
-Experimental on NuGet: [Kev](https://huggingface.co/jaredpalmer/kev-0.8b) decision models, BERT-family embedders and rerankers, Qwen chat models, LFM3 and e5 in the browser. Experimental in the repository: Whisper speech-to-text.
+Experimental in 0.5.0 on NuGet: [Kev](https://huggingface.co/jaredpalmer/kev-0.8b) decision models, BERT-family embedders and rerankers, Qwen chat models, LFM3 and e5 in the browser. Whisper speech-to-text remains source only.
 
-The [model catalog](https://github.com/starlinghq/starling/blob/main/docs/catalog/README.md) lists maturity and gate results by profile. Check the [release notes](https://github.com/starlinghq/starling/releases/tag/ai-v0.5.0) for the published package set and feature limits.
+The [model catalog](https://github.com/starlinghq/starling/blob/ai-v0.6.0/docs/catalog/README.md) lists maturity and gate results by profile. The catalog includes profiles outside the [0.6.0 release scope](https://github.com/starlinghq/starling/releases/tag/ai-v0.6.0).
 
 ### What we care about
 
@@ -97,4 +106,4 @@ then use the Starlings.* NuGet packages to <what you want to build>.
 - 🧪 [Request a model](https://github.com/starlinghq/starling/issues/new/choose) or [a tokenizer](https://github.com/starlinghq/tokenizers/issues/new?template=tokenizer-request.yml)
 - 🤖 Add a model with your agent using the [starling-add-model skill](https://github.com/starlinghq/starling/blob/main/skills/starling-add-model/SKILL.md)
 
-<sub>For Starling 0.x, the <a href="https://github.com/starlinghq/starling/blob/ai-v0.5.0/docs/support-policy.md">public C# API policy</a> provides one minor version of <code>[Obsolete]</code> notice, with exceptions for security and correctness fixes. Code is dual-licensed MIT OR Apache-2.0. Model weights keep their own terms.</sub>
+<sub>For Starling 0.x, the <a href="https://github.com/starlinghq/starling/blob/ai-v0.6.0/docs/support-policy.md">public C# API policy</a> provides one minor version of <code>[Obsolete]</code> notice, with exceptions for security and correctness fixes. Code is dual-licensed MIT OR Apache-2.0. Model weights keep their own terms.</sub>
