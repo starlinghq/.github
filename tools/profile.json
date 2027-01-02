@@ -1,10 +1,11 @@
 {
   "tag": "ai-v0.6.0",
-  "review_sha256": "83b1f7bba48e89e6e46b0f0ca6cc3941b56df9be85000ccc23e9ff1ce866ae9f",
+  "review_sha256": "3c1537c451c25fb0b22d4b3cb7be49bccdd239ee55c530ae04d486f69f2fa84d",
   "links": [
     "https://github.com/mozilla/diversity",
     "https://github.com/starlinghq",
     "https://github.com/starlinghq/StarlingExamples/tree/main/FeedbackRadar",
+    "https://github.com/starlinghq/StarlingExamples/tree/main/ReceiptReader",
     "https://github.com/starlinghq/StarlingExamples/tree/main/SiteReader",
     "https://github.com/starlinghq/starling",
     "https://github.com/starlinghq/starling/blob/ai-v0.6.0/docs/catalog/README.md",
@@ -68,7 +69,9 @@
     "https://raw.githubusercontent.com/starlinghq/starling/ai-v0.5.0/ai-dotnet/src/Starlings.Models.Qwen35.Extensions.AI/README.md": "IChatClient",
     "https://github.com/starlinghq/starling/releases/tag/ai-v0.6.0": "Starlings 0.6.0",
     "https://raw.githubusercontent.com/starlinghq/starling/ai-v0.6.0/docs/releases/ai-0.6.0.md": "The 0.6.0 release scope covers only the following eight net10.0 packages.",
-    "https://raw.githubusercontent.com/starlinghq/starling/ai-v0.6.0/docs/catalog/README.md": "ppocrv5-mobile/onnx-fp32-cpu/manifest.yaml) | ocr | experimental |"
+    "https://raw.githubusercontent.com/starlinghq/starling/ai-v0.6.0/docs/catalog/README.md": "ppocrv5-mobile/onnx-fp32-cpu/manifest.yaml) | ocr | experimental |",
+    "https://raw.githubusercontent.com/starlinghq/StarlingExamples/main/ReceiptReader/README.md": "Read three fictional receipts on Linux x64 CPU",
+    "https://raw.githubusercontent.com/starlinghq/StarlingExamples/main/ReceiptReader/ReceiptReader.csproj": "Include=\"Starlings.Models.PaddleOcr\" Version=\"[0.6.0]\""
   },
   "badges": {
     "https://img.shields.io/badge/.NET-10-512BD4": ".NET: 10",

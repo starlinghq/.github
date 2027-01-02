@@ -33,6 +33,8 @@
 
 [Start with E5](https://www.nuget.org/packages/Starlings.Models.E5/0.6.0) · [GLiNER2 on NuGet](https://www.nuget.org/packages/Starlings.Models.Gliner2/0.6.0) · [Tokenizers releases](https://github.com/starlinghq/tokenizers/releases)
 
+**0.6.0 example** · [ReceiptReader](https://github.com/starlinghq/StarlingExamples/tree/main/ReceiptReader) uses Experimental PaddleOCR and GLiNER2 on Linux x64 CPU to read three fictional receipts. Inspect the text behind each field and see why some values remain unresolved.
+
 ### Using Starling 0.5.0
 
 The [release record](https://github.com/starlinghq/starling/blob/ai-v0.6.0/docs/releases/ai-0.6.0.md) lists 20 deferred packages. Keep existing 0.5.0 applications on matching dependencies and use a separate project for 0.6.0.

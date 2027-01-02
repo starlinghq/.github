@@ -25,6 +25,16 @@ class Checks(unittest.TestCase):
     def test_baseline(self):
         self.assertEqual(self.errors(), '')
 
+    def test_example_versions(self):
+        source = (self.root / 'profile/README.md').read_text(encoding='utf8')
+        current, _, legacy = source.partition('### Using Starling 0.5.0')
+        examples = check.ORG + 'StarlingExamples/tree/main/'
+        self.assertIn(examples + 'ReceiptReader', current)
+        self.assertNotIn(examples + 'ReceiptReader', legacy)
+        for name in ('SiteReader', 'FeedbackRadar'):
+            self.assertIn(examples + name, legacy)
+            self.assertNotIn(examples + name, current)
+
     def test_relative(self):
         with (self.root / 'README.md').open('a') as f:
             f.write('\n[real](profile/README.md) [bad](profile/gone.md)\n')
